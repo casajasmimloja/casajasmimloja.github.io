@@ -50,7 +50,7 @@
     setasJunto(s);
     const t = total(), eco = cheio() - t, pc = L.parcelas, v = pc ? Math.min(pc.vezes, Math.floor(t / pc.minima)) : 0, r = $('.tot', s);
     r.hidden = !tem;
-    r.innerHTML = tem ? `<h3>Resumo do pedido</h3>${eco > .004 ? `<dl><div><dt>Preço original</dt><dd>${R$(cheio())}</dd></div><div><dt>Desconto</dt><dd>${R$(-eco)}</dd></div></dl><p class="tot__e">Você economiza <strong>${R$(eco)}</strong></p>` : ''}<p class="tot__t"><span>Total <small>(${n === 1 ? '1 item' : `${n} itens`})</small></span><strong>${R$(t)}</strong></p><p class="tot__p">${v > 1 ? `Em até ${v}x de ${R$(t / v)} sem juros. ` : 'Pagamento por Pix. '}${L.frete && !falta ? '' : 'Frete pelo CEP.'}</p><button class="btn" type="button" data-finaliza>Finalizar compra</button><ul class="pag" aria-label="Formas de pagamento">${L.pagamentos.map(([f, x]) => `<li><img src="${B}assets/img/pagamento/${f}" width="30" height="19" alt="${esc(x)}"></li>`).join('')}</ul>` : '';
+    r.innerHTML = tem ? `<h3>Resumo do pedido</h3>${eco > .004 ? `<dl><div><dt>Preço original</dt><dd>${R$(cheio())}</dd></div><div><dt>Desconto</dt><dd>${R$(-eco)}</dd></div></dl><p class="tot__e">Você economiza <strong>${R$(eco)}</strong></p>` : ''}<p class="tot__t"><span>Total <small>(${n === 1 ? '1 item' : `${n} itens`})</small></span><strong>${R$(t)}</strong></p><p class="tot__p">${v > 1 ? `Em até ${v}x de ${R$(t / v)} sem juros. ` : 'Pagamento por Pix. '}${L.frete && !falta ? '' : `Frete de ${R$(L.freteFixo)}.`}</p><button class="btn" type="button" data-finaliza>Finalizar compra</button><ul class="pag" aria-label="Formas de pagamento">${L.pagamentos.map(([f, x]) => `<li><img src="${B}assets/img/pagamento/${f}" width="30" height="19" alt="${esc(x)}"></li>`).join('')}</ul>` : '';
   }
   function setasJunto(s) {
     const l = $('.jt__l', s), [a, z] = $$('[data-jt]', s), sobra = l.scrollWidth - l.clientWidth;
@@ -107,6 +107,8 @@
       const t = 'Olá! Quero finalizar este pedido na Casa Jasmim:\n' + lista.map(i => `${i.q}x ${prod(i.id).nome}${i.op ? ` (${i.op})` : ''}: ${R$(prod(i.id).preco * i.q)}`).join('\n') + `\nTotal dos produtos: ${R$(lista.reduce((s, i) => s + prod(i.id).preco * i.q, 0))}`;
       location.href = `https://wa.me/${L.whatsapp}?text=${encodeURIComponent(t)}`; return;
     }
+    const fora = lista.filter(i => !varianteDe(i)).map(i => prod(i.id).nome);
+    if (L.ponte && fora.length) { avisar('Este produto ainda não está à venda', `A loja está em montagem. Para finalizar, tire da sacola: ${fora.join(', ')}.`); return; }
     avisar('Pagamento ainda não ligado', 'A loja está em montagem. Assim que o checkout for conectado, este botão leva direto para o pagamento.');
   }
 
