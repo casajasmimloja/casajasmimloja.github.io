@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://casajasmimloja.github.io/sitemap.xml
