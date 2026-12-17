@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://casajasmimloja.github.io/sitemap.xml
+Sitemap: https://casajasmim.shop/sitemap.xml
