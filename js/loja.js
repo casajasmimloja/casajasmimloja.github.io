@@ -261,3 +261,6 @@
 
 /* prateleiras: setas rolam a lista */
 document.querySelectorAll('.pra').forEach(s => { const l = s.querySelector('.pra__l'), bs = s.querySelectorAll('[data-pra]'); const at = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled = l.scrollLeft + l.clientWidth >= l.scrollWidth - 8; }; bs.forEach(b => b.addEventListener('click', () => l.scrollBy({ left: +b.dataset.pra * l.clientWidth * .9, behavior: 'smooth' }))); l.addEventListener('scroll', at, { passive: true }); at(); });
+
+/* fotos dos clientes: sem menu de salvar ou abrir em nova aba */
+document.querySelectorAll('.dp__a').forEach(e => ['contextmenu', 'dragstart', 'selectstart'].forEach(v => e.addEventListener(v, x => x.preventDefault())));
