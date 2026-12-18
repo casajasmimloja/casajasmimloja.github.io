@@ -16,15 +16,19 @@
     }
   };
 
-  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "src", "sck", "gclid", "gbraid", "wbraid", "fbclid", "ttclid"];
+  var DURA = 30 * 864e5, LONGO = "site-utm-30d";
   var STORE = "site-utm-v1";
 
   function lerUTM() {
     var p = new URLSearchParams(location.search), u = {}, achou = false;
     UTM_KEYS.forEach(function (k) { if (p.get(k)) { u[k] = p.get(k); achou = true; } });
     try {
-      if (achou) sessionStorage.setItem(STORE, JSON.stringify(u));
-      else u = JSON.parse(sessionStorage.getItem(STORE) || "{}");
+      if (achou) { sessionStorage.setItem(STORE, JSON.stringify(u)); localStorage.setItem(LONGO, JSON.stringify({ t: Date.now(), u: u })); }
+      else {
+        u = JSON.parse(sessionStorage.getItem(STORE) || "null");
+        if (!u) { var g = JSON.parse(localStorage.getItem(LONGO) || "null"); u = g && Date.now() - g.t < DURA ? g.u : {}; if (Object.keys(u).length) sessionStorage.setItem(STORE, JSON.stringify(u)); }
+      }
     } catch (e) { /* navegação privada */ }
     return u;
   }

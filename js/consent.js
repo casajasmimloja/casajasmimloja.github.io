@@ -1,6 +1,7 @@
-/* Consentimento de cookies (LGPD).
-   Nenhum script de medição carrega antes da escolha da pessoa.
-   Para ativar GA4 ou Meta Pixel, preencha os IDs abaixo: eles só carregam com "Aceitar". */
+/* Cookies e medição (LGPD).
+   A medição (Meta Pixel, Utmify, GA4) liga já na primeira visita, para os anúncios
+   receberem todas as visitas e compras. O aviso informa e deixa a pessoa recusar:
+   quem recusa não é mais medido nas páginas seguintes. */
 (function () {
   "use strict";
 
@@ -67,10 +68,10 @@
     banner.setAttribute("aria-label", "Aviso de cookies");
     banner.innerHTML =
       '<p class="consent__title">Sua privacidade</p>' +
-      '<p class="consent__text">Usamos cookies essenciais para o site funcionar e, com a sua permissão, cookies de medição para entender as visitas. Você pode mudar a escolha quando quiser. Saiba mais na <a href="' + (window.BASE||'') + 'politica-de-cookies.html">Política de Cookies</a>.</p>' +
+      '<p class="consent__text">Usamos cookies para o site funcionar e para medir as visitas e os anúncios. Você pode recusar a medição agora ou quando quiser. Saiba mais na <a href="' + (window.BASE||'') + 'politica-de-cookies.html">Política de Cookies</a>.</p>' +
       '<div class="consent__actions">' +
-      '<button type="button" class="btn" data-consent="accept">Aceitar</button>' +
-      '<button type="button" class="btn btn--claro" data-consent="reject">Somente essenciais</button>' +
+      '<button type="button" class="btn" data-consent="accept">Ok, entendi</button>' +
+      '<button type="button" class="btn btn--claro" data-consent="reject">Recusar medição</button>' +
       "</div>";
     banner.addEventListener("click", function (e) {
       var b = e.target.closest("[data-consent]");
@@ -78,6 +79,11 @@
       var accepted = b.getAttribute("data-consent") === "accept";
       save(accepted);
       if (accepted) loadAnalytics();
+      else {
+        /* para de enviar dados nesta página; nas próximas a medição nem carrega */
+        if (window.fbq) window.fbq("consent", "revoke");
+        if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied", ad_storage: "denied" });
+      }
       hide();
     });
     document.body.appendChild(banner);
@@ -94,7 +100,7 @@
   });
 
   var choice = read();
-  if (choice && choice.analytics) loadAnalytics();
+  if (!choice || choice.analytics) loadAnalytics();
   if (!choice) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(show, 900); });
     else setTimeout(show, 900);

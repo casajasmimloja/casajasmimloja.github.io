@@ -11,7 +11,7 @@
     ler(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } },
     por(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* navegação privada */ } }
   };
-  const evento = (ga, fb, d) => { if (window.gtag) gtag('event', ga, d); if (window.fbq) fbq('track', fb, { value: d.value, currency: 'BRL', content_ids: (d.items || []).map(i => i.item_id), content_type: 'product' }); };
+  const evento = (ga, fb, d) => { if (window.gtag) gtag('event', ga, d); if (window.fbq) { const it = d.items || []; fbq('track', fb, { value: d.value, currency: 'BRL', content_ids: it.map(i => i.item_id), content_type: 'product', content_name: it.length === 1 ? it[0].item_name : undefined, contents: it.map(i => ({ id: i.item_id, quantity: i.quantity || 1, item_price: i.price })), num_items: it.reduce((t, i) => t + (i.quantity || 1), 0) }); } };
 
   /* ---------- sacola ---------- */
   let sac = guarda.ler('cj-sacola').filter(i => prod(i.id)), fav = guarda.ler('cj-favoritos').filter(prod);
@@ -84,7 +84,7 @@
 
   /* ---------- finalizar: a ponte cria um pagamento com a sacola inteira; sem ela, link por produto ou WhatsApp ---------- */
   function avisar(t, x) { const d = $('#aviso'); $$('dialog[open]').forEach(o => o.close()); $('h2', d).textContent = t; $('p', d).textContent = x; d.showModal(); }
-  function comUtm(u) { const a = new URL(u); new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_|clid$/.test(k)) a.searchParams.set(k, v); }); try { Object.entries(JSON.parse(sessionStorage.getItem('site-utm-v1') || '{}')).forEach(([k, v]) => { if (!a.searchParams.has(k)) a.searchParams.set(k, v); }); } catch { /* sem dados */ } return a.href; }
+  function comUtm(u) { const a = new URL(u); new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_|clid$|braid$|^(src|sck)$/.test(k)) a.searchParams.set(k, v); }); try { Object.entries(JSON.parse(sessionStorage.getItem('site-utm-v1') || '{}')).forEach(([k, v]) => { if (!a.searchParams.has(k)) a.searchParams.set(k, v); }); } catch { /* sem dados */ } return a.href; }
   /* checkout no cadastro: "https://..." ou, com opções, {"127 V":"https://...","220 V":"https://..."} */
   const linkDe = (p, op) => typeof p.checkout === 'string' ? p.checkout : (p.checkout || {})[op] || '';
   const varianteDe = i => { const z = prod(i.id).zedy; return Number.isSafeInteger(z) ? z : (z || {})[i.op] || 0; };
@@ -175,6 +175,7 @@
   /* ---------- banners da abertura ---------- */
   const bx = $('.bns');
   if (bx) {
+    if (!L.previa) { const d = new Date(), h = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; $$('.bn[data-de]', bx).forEach(b => { const { de, ate } = b.dataset, dentro = de <= ate ? h >= de && h <= ate : h >= de || h <= ate; if (!dentro) b.parentNode.removeChild(b); }); const p = $('.bn', bx); if (p && !$('.bn.ativo', bx)) p.classList.add('ativo'); }
     const tr = $('.bns__l', bx), bs = $$('.bn', tr), ds = $('.bns__d', bx), calmo = matchMedia('(prefers-reduced-motion:reduce)');
     let at = 0, rel, parado = calmo.matches, segura = false, visto = true, pronto;
     bs.forEach((b, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `Banner ${i + 1} de ${bs.length}: ${b.getAttribute('aria-label')}`); d.innerHTML = '<i></i>'; d.addEventListener('click', () => ir(i)); ds.append(d); });
