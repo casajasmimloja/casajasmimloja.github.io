@@ -287,3 +287,9 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .card__foto img,.gal__g img{padding:clamp(6px,2%,18px)}
 .gal__g img{height:auto;min-height:0;max-height:min(690px,calc(100dvh - 180px));aspect-ratio:1}
 @media(hover:hover){.card:hover .card__foto img{transform:scale(1.03)}}
+
+/* botões dos produtos bem visíveis: verde da marca, dourado ao passar */
+.btn--claro,.card .btn--claro{background:var(--verde);color:var(--creme)}
+.btn--claro:hover,.card .btn--claro:hover{background:var(--ouro);color:var(--tinta)}
+.card__btn{box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}
+.pra__s{background:var(--verde);color:var(--creme)}.pra__s:hover{background:var(--ouro);color:var(--tinta)}.pra__s:disabled{opacity:.25}
