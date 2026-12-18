@@ -251,3 +251,6 @@
   addEventListener('storage', () => { sac = guarda.ler('cj-sacola').filter(i => prod(i.id)); fav = guarda.ler('cj-favoritos').filter(prod); desenhar(); });
   desenhar();
 })();
+
+/* prateleiras: setas rolam a lista */
+document.querySelectorAll('.pra').forEach(s => { const l = s.querySelector('.pra__l'), bs = s.querySelectorAll('[data-pra]'); const at = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled = l.scrollLeft + l.clientWidth >= l.scrollWidth - 8; }; bs.forEach(b => b.addEventListener('click', () => l.scrollBy({ left: +b.dataset.pra * l.clientWidth * .9, behavior: 'smooth' }))); l.addEventListener('scroll', at, { passive: true }); at(); });

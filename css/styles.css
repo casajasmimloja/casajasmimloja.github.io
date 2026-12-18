@@ -225,6 +225,18 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .rodape__b{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:18px var(--s-5);margin-top:var(--s-6)}.rodape__b .pag{flex:none}
 .rodape__f{font-size:.95rem}
 
+
+/* prateleiras de produtos */
+.pra{padding-block:var(--s-6)}
+.pra .sec__t{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;margin-bottom:var(--s-5)}
+.pra__a{display:flex;align-items:center;gap:8px}.pra__a .lk{margin-right:8px}
+.pra__s{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--creme-2);color:var(--verde);transition:background .3s,color .3s}.pra__s .ic{width:20px;height:20px}
+.pra__s:hover{background:var(--verde);color:var(--creme)}.pra__s:disabled{opacity:.35;pointer-events:none}
+.pra__l{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--s-4)) / 4);gap:var(--s-4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px}
+.pra__l::-webkit-scrollbar{display:none}.pra__l>.card{scroll-snap-align:start}
+.pra .card__foto img{aspect-ratio:1/1;width:100%;object-fit:cover}
+@media(max-width:900px){.pra__l{grid-auto-columns:calc((100% - var(--s-3)) / 2.25);gap:var(--s-3)}.pra__s{display:none}.pra .sec__t h2{font-size:1.45rem}}
+@media(max-width:480px){.pra__l{grid-auto-columns:64%;margin-inline:calc(var(--s-4) * -1);padding-inline:var(--s-4);scroll-padding-inline:var(--s-4)}}
 /* entrada ao rolar: só com script ligado e sem preferência por menos movimento */
 @media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(26px)}.js .rv.on{opacity:1;transform:none;transition:opacity .8s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -268,3 +280,10 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 }
 .volt .preco s{color:var(--creme);opacity:.85}
 @media(max-width:900px){.gal__m{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal__m button{width:auto;height:auto;aspect-ratio:1}}
+
+/* fotos de produto inteiras, sem corte, em fundo branco */
+.card__foto,.gal__g,.gal__m button,.vc>a{background:#fff}
+.card__foto img,.pra .card__foto img,.vc img,.gal__g img,.gal__m img,.lin>img,.sug img,.jt__f img,.it__f img{object-fit:contain;background:#fff}
+.card__foto img,.gal__g img{padding:clamp(6px,2%,18px)}
+.gal__g img{height:auto;min-height:0;max-height:min(690px,calc(100dvh - 180px));aspect-ratio:1}
+@media(hover:hover){.card:hover .card__foto img{transform:scale(1.03)}}
