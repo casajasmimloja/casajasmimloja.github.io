@@ -13,6 +13,9 @@
   };
   const evento = (ga, fb, d) => { if (window.gtag) gtag('event', ga, d); if (window.fbq) { const it = d.items || []; fbq('track', fb, { value: d.value, currency: 'BRL', content_ids: it.map(i => i.item_id), content_type: 'product', content_name: it.length === 1 ? it[0].item_name : undefined, contents: it.map(i => ({ id: i.item_id, quantity: i.quantity || 1, item_price: i.price })), num_items: it.reduce((t, i) => t + (i.quantity || 1), 0) }); } };
 
+  /* quem volta a comprar também é medido */
+  document.addEventListener('click', e => { if (!e.target.closest('[data-continua]')) return; if (window.gtag) gtag('event', 'continue_shopping'); if (window.fbq) fbq('trackCustom', 'ContinuarComprando'); }, true);
+
   /* ---------- sacola ---------- */
   let sac = guarda.ler('cj-sacola').filter(i => prod(i.id)), fav = guarda.ler('cj-favoritos').filter(prod);
   const total = () => sac.reduce((t, i) => t + prod(i.id).preco * i.q, 0);
@@ -51,7 +54,7 @@
     setasJunto(s);
     const t = total(), eco = cheio() - t, pc = L.parcelas, v = pc ? Math.min(pc.vezes, Math.floor(t / pc.minima)) : 0, r = $('.tot', s);
     r.hidden = !tem;
-    r.innerHTML = tem ? `<h3>Resumo do pedido</h3>${eco > .004 ? `<dl><div><dt>Preço original</dt><dd>${R$(cheio())}</dd></div><div><dt>Desconto</dt><dd>${R$(-eco)}</dd></div></dl><p class="tot__e">Você economiza <strong>${R$(eco)}</strong></p>` : ''}<p class="tot__t"><span>Total <small>(${n === 1 ? '1 item' : `${n} itens`})</small></span><strong>${R$(t)}</strong></p><p class="tot__p">${v > 1 ? `Em até ${v}x de ${R$(t / v)} sem juros. ` : 'Pagamento por Pix. '}${L.frete && !falta ? '' : `Frete de ${R$(L.freteFixo)}.`}</p><button class="btn" type="button" data-finaliza>Finalizar compra</button><ul class="pag" aria-label="Formas de pagamento">${L.pagamentos.map(([f, x]) => `<li><img src="${B}assets/img/pagamento/${f}" width="30" height="19" alt="${esc(x)}"></li>`).join('')}</ul>` : '';
+    r.innerHTML = tem ? `<h3>Resumo do pedido</h3>${eco > .004 ? `<dl><div><dt>Preço original</dt><dd>${R$(cheio())}</dd></div><div><dt>Desconto</dt><dd>${R$(-eco)}</dd></div></dl><p class="tot__e">Você economiza <strong>${R$(eco)}</strong></p>` : ''}<p class="tot__t"><span>Total <small>(${n === 1 ? '1 item' : `${n} itens`})</small></span><strong>${R$(t)}</strong></p><p class="tot__p">${v > 1 ? `Em até ${v}x de ${R$(t / v)} sem juros. ` : 'Pagamento por Pix. '}${L.frete && !falta ? '' : `Frete de ${R$(L.freteFixo)}.`}</p><button class="btn" type="button" data-finaliza>Finalizar compra</button><a class="tot__c" href="${B}index.html" data-continua>Continuar comprando</a><ul class="pag" aria-label="Formas de pagamento">${L.pagamentos.map(([f, x]) => `<li><img src="${B}assets/img/pagamento/${f}" width="30" height="19" alt="${esc(x)}"></li>`).join('')}</ul>` : '';
   }
   function setasJunto(s) {
     const l = $('.jt__l', s), [a, z] = $$('[data-jt]', s), sobra = l.scrollWidth - l.clientWidth;
