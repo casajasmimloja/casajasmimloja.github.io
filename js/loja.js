@@ -40,8 +40,9 @@
       $('.jt__l', s).addEventListener('scroll', () => setasJunto(s), { passive: true });
     }
     const tem = !!sac.length, { n, falta } = frases(), fg = $('.sac__g', s), d = $('.sac__d', s);
-    fg.hidden = !tem || !L.frete;
-    if (!fg.hidden) { $('p', fg).innerHTML = falta ? `Faltam <strong>${R$(falta)}</strong> para o frete grátis` : '<strong>Frete grátis liberado</strong>'; fg.style.setProperty('--p', Math.min(1, total() / L.frete)); fg.classList.toggle('cheia', !falta); }
+    fg.hidden = !tem;
+    if (tem && !L.frete) { $('p', fg).innerHTML = '<strong>Frete grátis</strong> para todo o Brasil'; fg.style.setProperty('--p', 1); fg.classList.add('cheia'); }
+    if (!fg.hidden && L.frete) { $('p', fg).innerHTML = falta ? `Faltam <strong>${R$(falta)}</strong> para o frete grátis` : '<strong>Frete grátis liberado</strong>'; fg.style.setProperty('--p', Math.min(1, total() / L.frete)); fg.classList.toggle('cheia', !falta); }
     d.hidden = !desfeito; if (desfeito) $('p', d).textContent = `${prod(desfeito.item.id).nome} saiu da sacola.`;
     $('.sac__i', s).innerHTML = sac.map(linha).join(''); $('.sac__v', s).hidden = tem;
     const sg = tem ? sugestoes() : [], jl = $('.jt__l', s), ch = sg.map(p => p.id).join();
