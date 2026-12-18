@@ -213,6 +213,7 @@
     const id = pd.dataset.pdp, p = prod(id), f = $('[data-form]'), out = $('.comprar output'); let n = 1;
     evento('view_item', 'ViewContent', { currency: 'BRL', value: p.preco, items: [{ item_id: id, item_name: p.nome, price: p.preco }] });
     $$('.gal__m button').forEach(b => b.addEventListener('click', () => { const de = $('img', b), gr = $('.gal__g img'); gr.srcset = de.srcset; gr.src = de.src; $$('.gal__m button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+    $$('input[data-foto]').forEach(r => r.addEventListener('change', () => { const b = $$('.gal__m button')[r.dataset.foto]; if (b) b.click(); }));
     $$('[data-q]').forEach(b => b.addEventListener('click', () => { n = Math.max(1, Math.min(99, n + +b.dataset.q)); out.textContent = n; }));
     const opcao = () => { let ok = true; const v = $$('.ops').map(o => { const c = $(':checked', o); $('.erro', o).hidden = !!c; if (!c && ok) { ok = false; $('input', o).focus(); o.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return c && c.value; }); return ok ? v.join(', ') : null; };
     f.addEventListener('change', e => { const o = e.target.closest('.ops'); if (o) $('.erro', o).hidden = true; });
