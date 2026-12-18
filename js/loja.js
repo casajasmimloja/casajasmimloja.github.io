@@ -11,7 +11,9 @@
     ler(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } },
     por(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* navegação privada */ } }
   };
-  const evento = (ga, fb, d) => { if (window.gtag) gtag('event', ga, d); if (window.fbq) { const it = d.items || []; fbq('track', fb, { value: d.value, currency: 'BRL', content_ids: it.map(i => i.item_id), content_type: 'product', content_name: it.length === 1 ? it[0].item_name : undefined, contents: it.map(i => ({ id: i.item_id, quantity: i.quantity || 1, item_price: i.price })), num_items: it.reduce((t, i) => t + (i.quantity || 1), 0) }); } };
+  /* o pixel da Utmify carrega depois da página: o evento espera ele ficar pronto, para não se perder */
+  const noPixel = (manda, n = 0) => { const q = window.fbq; if (q && (!L.utmifyPixel || (q.getState && q.getState().pixels.length))) manda(); else if (L.utmifyPixel && n < 40) setTimeout(noPixel, 500, manda, n + 1); };
+  const evento = (ga, fb, d) => { if (window.gtag) gtag('event', ga, d); noPixel(() => { const it = d.items || []; fbq('track', fb, { value: d.value, currency: 'BRL', content_ids: it.map(i => i.item_id), content_type: 'product', content_name: it.length === 1 ? it[0].item_name : undefined, contents: it.map(i => ({ id: i.item_id, quantity: i.quantity || 1, item_price: i.price })), num_items: it.reduce((t, i) => t + (i.quantity || 1), 0) }); }); };
 
   /* quem volta a comprar também é medido */
   document.addEventListener('click', e => { if (!e.target.closest('[data-continua]')) return; if (window.gtag) gtag('event', 'continue_shopping'); if (window.fbq) fbq('trackCustom', 'ContinuarComprando'); }, true);
