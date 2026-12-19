@@ -468,3 +468,6 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .gal__n{top:14px;bottom:auto}
 
 .vd__f--q img{aspect-ratio:1/1;object-fit:cover}
+
+.faq summary::after{content:none;display:none}
+.faq summary .ic{flex:none;margin-left:auto}
