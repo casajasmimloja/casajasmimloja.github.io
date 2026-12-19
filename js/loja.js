@@ -214,12 +214,81 @@
   /* ---------- voltagem ---------- */
   $$('input[name=volt]').forEach(r => r.addEventListener('change', () => $$('[data-volt-txt]').forEach(s => s.textContent = volt())));
 
+
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- galeria do produto: arrastar, bolinhas e foto ampliada ---------- */
+  function galeria(g) {
+    if (!g) return;
+    const tr = $('.gal__t', g), sl = $$('.gal__s', g), dots = $$('.gal__d button', g), mini = $$('.gal__m button', g), num = $('.gal__n b', g), tot = sl.length;
+    let at = 0;
+    const ir = (i, liso = true) => tr.scrollTo({ left: i * tr.clientWidth, behavior: liso && !reduz ? 'smooth' : 'auto' });
+    const marcar = i => {
+      at = i;
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+      mini.forEach((m, k) => m.setAttribute('aria-pressed', String(k === i)));
+      if (num) num.textContent = i + 1;
+    };
+    let raf = 0;
+    tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== at) marcar(Math.max(0, Math.min(tot - 1, i))); }); }, { passive: true });
+    dots.forEach((d, k) => d.addEventListener('click', () => ir(k)));
+    mini.forEach((m, k) => m.addEventListener('click', () => ir(k)));
+    addEventListener('resize', () => ir(at, false));
+
+    /* foto ampliada */
+    const fotos = sl.map(b => $('img', b));
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.hidden = true;
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Fotos ampliadas do produto');
+    lb.innerHTML = `<button type="button" class="lb__x" aria-label="Fechar foto ampliada">${ICONES.x}</button>
+      <div class="lb__t">${fotos.map((f, k) => `<figure class="lb__s"><img src="${f.currentSrc || f.src}" data-src="${f.src}" alt="${f.alt}" loading="${k ? 'lazy' : 'eager'}" decoding="async"></figure>`).join('')}</div>
+      ${tot > 1 ? `<div class="lb__b"><button type="button" class="lb__a" data-d="-1" aria-label="Foto anterior">${ICONES['caret-left']}</button><span class="lb__n" aria-live="polite"><b>1</b> / ${tot}</span><button type="button" class="lb__a" data-d="1" aria-label="Próxima foto">${ICONES['caret-right']}</button></div>` : ''}`;
+    document.body.appendChild(lb);
+    const lt = $('.lb__t', lb), ln = $('.lb__n b', lb), setas = $$('.lb__a', lb);
+    let li = 0, volta = null, y = 0;
+    const lmarca = i => {
+      li = i; if (ln) ln.textContent = i + 1;
+      setas.forEach(a => a.disabled = (+a.dataset.d < 0 && i === 0) || (+a.dataset.d > 0 && i === tot - 1));
+      $$('img', lb).forEach((im, k) => { if (Math.abs(k - i) <= 1) im.loading = 'eager'; });
+    };
+    const lir = (i, liso = true) => lt.scrollTo({ left: i * lt.clientWidth, behavior: liso && !reduz ? 'smooth' : 'auto' });
+    let lraf = 0;
+    lt.addEventListener('scroll', () => { cancelAnimationFrame(lraf); lraf = requestAnimationFrame(() => { const i = Math.round(lt.scrollLeft / lt.clientWidth); if (i !== li) lmarca(Math.max(0, Math.min(tot - 1, i))); }); }, { passive: true });
+    setas.forEach(a => a.addEventListener('click', () => lir(Math.max(0, Math.min(tot - 1, li + +a.dataset.d)))));
+    const html = document.documentElement;
+    const abrirLb = i => {
+      volta = document.activeElement; y = scrollY;
+      html.classList.add('trava'); document.body.style.top = `-${y}px`;
+      lb.hidden = false; lmarca(i);
+      requestAnimationFrame(() => { lir(i, false); lb.classList.add('on'); $('.lb__x', lb).focus(); });
+    };
+    const fechar = () => {
+      lb.classList.remove('on'); lb.hidden = true;
+      html.classList.remove('trava'); document.body.style.top = '';
+      const sb = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; scrollTo(0, y); html.style.scrollBehavior = sb;
+      ir(li, false); marcar(li);
+      if (volta) volta.focus({ preventScroll: true });
+    };
+    sl.forEach((b, k) => b.addEventListener('click', () => abrirLb(k)));
+    $('.lb__x', lb).addEventListener('click', fechar);
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__s')) fechar(); });
+    /* nada rola atrás: roda do mouse e dedo ficam presos na foto ampliada */
+    lb.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY) + 4) lt.scrollLeft += e.deltaX; }, { passive: false });
+    lb.addEventListener('touchmove', e => { if (e.touches.length === 1 && !e.target.closest('.lb__t')) e.preventDefault(); }, { passive: false });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); fechar(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); lir(Math.min(tot - 1, li + 1)); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); lir(Math.max(0, li - 1)); }
+      else if (e.key === 'Tab') { const f = $$('button:not([disabled])', lb); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+    addEventListener('resize', () => { if (!lb.hidden) lir(li, false); });
+  }
+
   /* ---------- página do produto ---------- */
   const pd = $('[data-pdp]');
   if (pd) {
     const id = pd.dataset.pdp, p = prod(id), f = $('[data-form]'), out = $('.comprar output'); let n = 1;
     evento('view_item', 'ViewContent', { currency: 'BRL', value: p.preco, items: [{ item_id: id, item_name: p.nome, price: p.preco }] });
-    $$('.gal__m button').forEach(b => b.addEventListener('click', () => { const de = $('img', b), gr = $('.gal__g img'); gr.srcset = de.srcset; gr.src = de.src; $$('.gal__m button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+    galeria($('[data-gal]'));
     $$('input[data-foto]').forEach(r => r.addEventListener('change', () => { const b = $$('.gal__m button')[r.dataset.foto]; if (b) b.click(); }));
     const eco = $('.comprar__eco[data-de]'), fx = JSON.parse(($('.lv') || {}).dataset?.fx || '[]');
     const marca = () => {
@@ -237,7 +306,7 @@
     const levar = () => { const o = opcao(); if (o !== null) { por(id, o, n); abrir('sacola'); entrou(id); } };
     f.addEventListener('submit', e => { e.preventDefault(); levar(); });
     const ja = $('[data-ja]'); if (ja) ja.addEventListener('click', () => { const o = opcao(); if (o !== null) finalizar([{ id, op: o, q: n }], ja); });
-    const bar = $('.barra'); if (bar) { $('[data-barra]').addEventListener('click', levar); new IntersectionObserver(([x]) => bar.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe($('.comprar__b')); }
+    const bar = $('.barra'); if (bar) { $('[data-barra]').addEventListener('click', () => { const b = $('[data-ja]'); if (b) b.click(); else levar(); }); new IntersectionObserver(([x]) => bar.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe($('.comprar__b')); }
   }
 
   /* ---------- perguntas: uma aberta por vez (atributo name); a que abriu não some da tela quando a de cima fecha ---------- */

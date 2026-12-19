@@ -410,3 +410,59 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 /* economia sempre em uma linha */
 .comprar__eco{white-space:nowrap;max-width:100%}
 @media (max-width:560px){.comprar__eco{font-size:clamp(.72rem,3.7vw,1rem);padding:8px 12px}}
+
+/* ===== galeria do produto: arrastar, bolinhas, foto ampliada ===== */
+.gal__g{position:relative}
+.gal__t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.gal__t::-webkit-scrollbar{display:none}
+.gal__s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center;align-items:center;background:#fff;cursor:zoom-in;padding:0;border:0}
+.gal__s img{width:100%;-webkit-user-drag:none;user-select:none}
+.gal__s:focus-visible{outline:3px solid var(--verde);outline-offset:-3px}
+.gal__z{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:rgb(255 255 255/.92);color:var(--verde);display:grid;place-items:center;pointer-events:none;box-shadow:0 2px 8px rgb(20 44 28/.15)}
+.gal__z .ic{width:18px;height:18px}
+.gal__n{position:absolute;left:14px;bottom:14px;background:rgb(30 67 43/.82);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:99px;pointer-events:none;font-variant-numeric:tabular-nums}
+.gal__d{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin-top:10px}
+.gal__d button{width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+.gal__d button::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--verde);opacity:.25;transition:opacity .25s,width .25s,border-radius .25s}
+.gal__d button[aria-current=true]::after{opacity:1;width:18px;border-radius:99px}
+.gal__d button:focus-visible{outline:2px solid var(--verde);border-radius:6px}
+@media(max-width:900px){.gal__m{display:none}}
+@media(min-width:901px){.gal__d{display:none}}
+
+.trava body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.lb{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column;overscroll-behavior:contain;touch-action:none;opacity:0;transition:opacity .25s}
+.lb.on{opacity:1}
+.lb[hidden]{display:none}
+.lb__t{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
+.lb__t::-webkit-scrollbar{display:none}
+.lb__s{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px 12px 8px}
+.lb__s img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.lb__x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--creme-2);color:var(--verde);display:grid;place-items:center;cursor:pointer}
+.lb__x .ic{width:22px;height:22px}
+.lb__b{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 16px calc(16px + env(safe-area-inset-bottom));touch-action:none}
+.lb__a{width:52px;height:52px;border-radius:50%;border:0;background:var(--verde);color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .2s,transform .15s}
+.lb__a:active{transform:scale(.94)}
+.lb__a:disabled{opacity:.25;cursor:default}
+.lb__a .ic{width:22px;height:22px}
+.lb__n{min-width:64px;text-align:center;font-weight:600;color:var(--verde);font-variant-numeric:tabular-nums}
+.lb__x:focus-visible,.lb__a:focus-visible{outline:3px solid var(--ouro,#d4af5a);outline-offset:2px}
+@media (hover:hover){.lb__x:hover{background:var(--salvia-c)}.lb__a:not(:disabled):hover{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.lb{transition:none}.gal__d button::after{transition:none}}
+
+/* ===== página do produto no celular: preço e botão mais perto ===== */
+@media(max-width:700px){
+  .migalha span:has(+[aria-current]),.migalha [aria-current]{display:none}
+  .pdp{gap:18px}
+  .comprar{gap:14px}
+  .comprar h1{font-size:1.5rem;line-height:1.15}
+  .comprar__r{font-size:.98rem}
+  .comprar__p .preco strong{font-size:1.75rem}
+  .lv legend{margin-bottom:8px}
+  .comprar__b{display:grid;grid-template-columns:1fr 54px;gap:8px}
+  .comprar__b [data-ja]{grid-column:1/-1;order:-1;min-height:58px;font-size:1.05rem}
+  .comprar__b [type=submit]{min-height:54px}
+  .comprar__b .fav--l{width:54px;height:54px}
+  .garant{padding:16px 18px;gap:8px;font-size:.92rem}
+  .garant li{white-space:nowrap}
+}
+.gal__n{top:14px;bottom:auto}
