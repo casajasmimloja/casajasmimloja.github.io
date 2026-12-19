@@ -292,7 +292,7 @@
     $$('input[data-foto]').forEach(r => r.addEventListener('change', () => { const b = $$('.gal__m button')[r.dataset.foto]; if (b) b.click(); }));
     const eco = $('.comprar__eco[data-de]'), fx = JSON.parse(($('.lv') || {}).dataset?.fx || '[]');
     const marca = () => {
-      $$('[data-setq]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.setq === Math.min(n, 4))));
+      $$('[data-setq]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.setq === Math.min(n, fx.length ? fx[fx.length - 1][0] : 1))));
       if (!eco) return;
       const de = +eco.dataset.de, pr = +eco.dataset.pr;
       const desc = fx.reduce((m, [q, v]) => q <= n ? Math.max(m, pr * q - v) : m, 0);
