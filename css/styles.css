@@ -466,3 +466,5 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
   .garant li{white-space:nowrap}
 }
 .gal__n{top:14px;bottom:auto}
+
+.vd__f--q img{aspect-ratio:1/1;object-fit:cover}
