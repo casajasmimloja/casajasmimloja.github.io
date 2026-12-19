@@ -388,3 +388,16 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .pra__l{padding-top:8px;padding-bottom:30px;margin-top:-8px;margin-bottom:-30px}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 24px -10px rgb(30 67 43/.22),0 2px 6px rgb(30 67 43/.06)}
 @media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+
+/* leve mais, pague menos */
+.lv{border:0;margin:0;padding:0;display:grid;gap:10px}
+.lv legend{font-weight:700;color:var(--verde);margin-bottom:10px;padding:0}
+.lv__l{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px}
+.lv__l button{display:grid;gap:2px;text-align:left;padding:12px;border-radius:0 14px 0 14px;background:#fff;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgb(30 67 43/.14);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background .2s}
+.lv__l button:hover{background:var(--salvia-c)}
+.lv__l button[aria-pressed=true]{border-color:var(--verde);background:var(--salvia-c)}
+.lv__l button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.lv__q{font-size:.85rem}
+.lv__l strong{font-size:1.05rem;color:var(--verde)}
+.lv__c{font-size:.75rem;line-height:1.3;opacity:.8}
+.lv__n{font-size:.8rem;margin:0;opacity:.8}
