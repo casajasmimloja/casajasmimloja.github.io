@@ -401,3 +401,8 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .lv__l strong{font-size:1.05rem;color:var(--verde)}
 .lv__c{font-size:.75rem;line-height:1.3;opacity:.8}
 .lv__n{font-size:.8rem;margin:0;opacity:.8}
+
+.comprar__eco strong{display:inline-block}
+.comprar__eco strong.pulsa{animation:pulsa .35s ease-out}
+@keyframes pulsa{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.comprar__eco strong.pulsa{animation:none}}

@@ -221,7 +221,15 @@
     evento('view_item', 'ViewContent', { currency: 'BRL', value: p.preco, items: [{ item_id: id, item_name: p.nome, price: p.preco }] });
     $$('.gal__m button').forEach(b => b.addEventListener('click', () => { const de = $('img', b), gr = $('.gal__g img'); gr.srcset = de.srcset; gr.src = de.src; $$('.gal__m button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
     $$('input[data-foto]').forEach(r => r.addEventListener('change', () => { const b = $$('.gal__m button')[r.dataset.foto]; if (b) b.click(); }));
-    const marca = () => $$('[data-setq]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.setq === Math.min(n, 4))));
+    const eco = $('.comprar__eco[data-de]'), fx = JSON.parse(($('.lv') || {}).dataset?.fx || '[]');
+    const marca = () => {
+      $$('[data-setq]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.setq === Math.min(n, 4))));
+      if (!eco) return;
+      const de = +eco.dataset.de, pr = +eco.dataset.pr;
+      const desc = fx.reduce((m, [q, v]) => q <= n ? Math.max(m, pr * q - v) : m, 0);
+      const s = eco.querySelector('strong'); s.textContent = R$(Math.round((de * n - (pr * n - desc)) * 100) / 100);
+      s.classList.remove('pulsa'); void s.offsetWidth; s.classList.add('pulsa');
+    };
     $$('[data-q]').forEach(b => b.addEventListener('click', () => { n = Math.max(1, Math.min(99, n + +b.dataset.q)); out.textContent = n; marca(); }));
     $$('[data-setq]').forEach(b => b.addEventListener('click', () => { n = +b.dataset.setq; out.textContent = n; marca(); }));
     const opcao = () => { let ok = true; const v = $$('.ops').map(o => { const c = $(':checked', o); $('.erro', o).hidden = !!c; if (!c && ok) { ok = false; $('input', o).focus(); o.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return c && c.value; }); return ok ? v.join(', ') : null; };
