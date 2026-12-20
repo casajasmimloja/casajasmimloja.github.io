@@ -537,3 +537,43 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 @media(max-width:350px){.topo__l{gap:2px}.logo img{height:30px}.acoes .ibtn,.topo__l>.ibtn{width:38px}}
 .ops--f>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}.ops--f span{min-width:0;height:100%;white-space:normal;text-align:center;line-height:1.2;align-content:start}
 @media(max-width:600px){.card h3{font-size:.95rem;line-height:1.3;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card .preco strong{font-size:1.15rem}}
+
+/* ===== cards v2: mesmo padrão de preço da página do produto ===== */
+.card h3{font:600 1rem/1.35 Montserrat,sans-serif;letter-spacing:-.005em;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.cpz{display:grid;gap:1px;margin-top:6px;font-variant-numeric:tabular-nums}
+.cpz s{font-size:.85rem;font-weight:600;color:var(--tinta-2);white-space:nowrap;line-height:1.3}
+.cpz__l{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.cpz__l strong{font:600 1.5rem/1.1 Montserrat,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--tinta)}
+.cpz__l sup{font-size:.5em;vertical-align:.85em;margin-left:1px;letter-spacing:0}
+.cpz__off{background:var(--verde);color:var(--creme);font:800 .72rem/1 Montserrat,sans-serif;padding:4px 6px;border-radius:4px;white-space:nowrap}
+.cpz__f{display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:#1F7A3A;margin-top:4px}.cpz__f .ic{width:17px;height:17px}
+.card__btn{margin-top:4px}
+/* vitrine de destaques: um grande e oito menores */
+@media(min-width:901px){
+  .vitrine{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-4)}
+  .vitrine .card:first-child{grid-column:span 2;grid-row:span 2}
+  .vitrine .card:first-child img{min-height:0;aspect-ratio:auto;height:100%}
+  .vitrine .card:first-child h3{font-size:1.45rem;-webkit-line-clamp:2;min-height:0}
+  .vitrine .card:first-child .cpz__l strong{font-size:2.3rem}.vitrine .card:first-child .cpz__off{font-size:.85rem;padding:6px 8px}
+}
+@media(max-width:900px){
+  .vitrine .card:first-child h3{font-size:1.2rem;min-height:0}
+  .vitrine .card:first-child .cpz__l strong{font-size:1.9rem}
+}
+@media(max-width:600px){
+  .card{padding:8px 8px 12px;gap:8px}
+  .card h3{font-size:.9rem;-webkit-line-clamp:3;min-height:3.9em}
+  .card .card__txt{padding:0 2px}
+  .cpz__l strong{font-size:1.25rem}
+  .cpz__off{font-size:.66rem;padding:3px 5px}
+  .cpz__f{font-size:.8rem}.cpz__f .ic{width:15px;height:15px}
+  .card__btn{min-height:44px;font-size:.92rem;margin:4px 2px 0}
+}
+@media(max-width:350px){.cpz__l strong{font-size:1.1rem}.card h3{font-size:.86rem}}
+@media(min-width:901px){.vitrine .card:first-child .card__foto img{object-fit:cover;padding:0;height:100%;position:absolute;inset:0}.vitrine .card:first-child .card__foto{position:relative;min-height:420px}}
+.cpz__d{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cpz__d s{font-size:.85rem}
+@media(max-width:600px){.card__btn{white-space:nowrap;padding-inline:6px;font-size:.86rem}.cpz__d{gap:5px}.cpz__d s{font-size:.78rem}}
+/* fotos das seções de venda: sempre inteiras, sem corte */
+.vd__f img,.vd__f--q img{object-fit:contain;padding:clamp(10px,4%,28px);background:#fff;max-height:520px;margin-inline:auto}
+@media(max-width:900px){.vd__f img,.vd__f--q img{max-height:380px;padding:14px}}
