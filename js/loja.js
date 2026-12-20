@@ -232,6 +232,7 @@
     tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== at) marcar(Math.max(0, Math.min(tot - 1, i))); }); }, { passive: true });
     dots.forEach((d, k) => d.addEventListener('click', () => ir(k)));
     mini.forEach((m, k) => m.addEventListener('click', () => ir(k)));
+    if (matchMedia('(hover:hover)').matches) mini.forEach((m, k) => m.addEventListener('mouseenter', () => ir(k, false)));
     addEventListener('resize', () => ir(at, false));
 
     /* foto ampliada */
@@ -302,7 +303,7 @@
     $$('[data-q]').forEach(b => b.addEventListener('click', () => { n = Math.max(1, Math.min(99, n + +b.dataset.q)); out.textContent = n; marca(); }));
     $$('[data-setq]').forEach(b => b.addEventListener('click', () => { n = +b.dataset.setq; out.textContent = n; marca(); }));
     const opcao = () => { let ok = true; const v = $$('.ops').map(o => { const c = $(':checked', o); $('.erro', o).hidden = !!c; if (!c && ok) { ok = false; $('input', o).focus(); o.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return c && c.value; }); return ok ? v.join(', ') : null; };
-    f.addEventListener('change', e => { const o = e.target.closest('.ops'); if (o) $('.erro', o).hidden = true; });
+    f.addEventListener('change', e => { const o = e.target.closest('.ops'); if (o) { $('.erro', o).hidden = true; const t = $('[data-esc]', o); if (t) t.textContent = e.target.value; } });
     const levar = () => { const o = opcao(); if (o !== null) { por(id, o, n); abrir('sacola'); entrou(id); } };
     f.addEventListener('submit', e => { e.preventDefault(); levar(); });
     const ja = $('[data-ja]'); if (ja) ja.addEventListener('click', () => { const o = opcao(); if (o !== null) finalizar([{ id, op: o, q: n }], ja); });
