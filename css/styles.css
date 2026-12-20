@@ -471,3 +471,8 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 
 .faq summary::after{content:none;display:none}
 .faq summary .ic{flex:none;margin-left:auto}
+
+.ult{display:inline-flex;align-items:center;gap:6px;background:#F26A1B;color:#fff;font:800 .78rem/1 Montserrat,sans-serif;letter-spacing:.01em;padding:7px 10px;border-radius:6px;white-space:nowrap}.ult .ic{width:15px;height:15px}
+.card__foto{position:relative}.card__foto .ult{position:absolute;left:12px;bottom:12px;z-index:2;font-size:.7rem;padding:6px 8px}
+.comprar>.ult{margin:4px 0 -4px;justify-self:start;align-self:flex-start}
+@media(max-width:600px){.card__foto .ult{left:6px;bottom:6px;gap:3px;font-size:.56rem;letter-spacing:0;padding:5px 5px;border-radius:5px}.card__foto .ult .ic{width:11px;height:11px}}
