@@ -577,3 +577,7 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 /* fotos das seções de venda: sempre inteiras, sem corte */
 .vd__f img,.vd__f--q img{object-fit:contain;padding:clamp(10px,4%,28px);background:#fff;max-height:520px;margin-inline:auto}
 @media(max-width:900px){.vd__f img,.vd__f--q img{max-height:380px;padding:14px}}
+
+/* card grande da vitrine: foto quadrada inteira, sem cortar, e resumo no espaço que sobra */
+.card__r{display:none}
+@media(min-width:901px){.vitrine .card:first-child .card__foto{flex:none;min-height:0;aspect-ratio:1/1}.vitrine .card:first-child .card__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vitrine .card:first-child .card__txt{flex:1;display:flex;flex-direction:column;gap:10px}.vitrine .card:first-child .card__r{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;font-size:1rem;line-height:1.5;color:var(--tinta,#1d2b22)}.vitrine .card:first-child .card__btn{margin-top:auto;align-self:flex-start}}
