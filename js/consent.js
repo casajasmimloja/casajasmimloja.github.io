@@ -1,7 +1,7 @@
 /* Cookies e medição (LGPD).
    A medição (Meta Pixel, Utmify, GA4) liga já na primeira visita, para os anúncios
-   receberem todas as visitas e compras. O aviso informa e deixa a pessoa recusar:
-   quem recusa não é mais medido nas páginas seguintes. */
+   receberem todas as visitas e compras. O aviso é uma faixa pequena só com "Ok, entendi";
+   quem quiser recusar usa o link "Preferências de cookies" do rodapé, e deixa de ser medido. */
 (function () {
   "use strict";
 
@@ -63,15 +63,14 @@
   function build() {
     banner = document.createElement("section");
     banner.className = "consent";
-    banner.setAttribute("role", "dialog");
+    banner.setAttribute("role", "region");
     banner.setAttribute("aria-live", "polite");
     banner.setAttribute("aria-label", "Aviso de cookies");
     banner.innerHTML =
-      '<p class="consent__title">Sua privacidade</p>' +
-      '<p class="consent__text">Usamos cookies para o site funcionar e para medir as visitas e os anúncios. Você pode recusar a medição agora ou quando quiser. Saiba mais na <a href="' + (window.BASE||'') + 'politica-de-cookies.html">Política de Cookies</a>.</p>' +
+      '<p class="consent__text">Usamos cookies para o site funcionar e para medir visitas e anúncios. <a href="' + (window.BASE||'') + 'politica-de-cookies.html">Política de Cookies</a></p>' +
       '<div class="consent__actions">' +
       '<button type="button" class="btn" data-consent="accept">Ok, entendi</button>' +
-      '<button type="button" class="btn btn--claro" data-consent="reject">Recusar medição</button>' +
+      '<button type="button" class="btn btn--claro" data-consent="reject" hidden>Recusar medição</button>' +
       "</div>";
     banner.addEventListener("click", function (e) {
       var b = e.target.closest("[data-consent]");
@@ -88,15 +87,17 @@
     });
     document.body.appendChild(banner);
   }
-  function show() {
+  /* faixa pequena só com "Ok, entendi"; o "Recusar" aparece pelo link "Preferências de cookies" */
+  function show(comRecusa) {
     if (!banner) build();
+    banner.querySelector('[data-consent="reject"]').hidden = !comRecusa;
     requestAnimationFrame(function () { banner.classList.add("is-on"); });
   }
   function hide() { if (banner) banner.classList.remove("is-on"); }
 
   /* links "Preferências de cookies" reabrem o aviso */
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-cookie-settings]")) { e.preventDefault(); show(); }
+    if (e.target.closest("[data-cookie-settings]")) { e.preventDefault(); show(true); }
   });
 
   var choice = read();
