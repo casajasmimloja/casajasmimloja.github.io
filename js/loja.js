@@ -3,6 +3,8 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const B = window.BASE || '', L = window.LOJA, C = window.CATALOGO, I = window.ICONES;
+  /* numero da quantidade que desliza para cima ou para baixo (inspirado no Adaptive Stepper) */
+  const rola = (el, v, d) => { if (!el) return; el.innerHTML = `<span class="qtd__v"${d ? ` data-d="${d > 0 ? 1 : -1}"` : ''}>${v}</span>`; };
   const prod = id => C.find(p => p.id === id);
   const R$ = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -138,7 +140,7 @@
     else if ((b = a('[data-m]'))) {
       const cx = b.closest('[data-sacola]'), { k, m } = b.dataset, i = sac[k];
       if (i.q + +m < 1) { tirar(+k, cx); return; }
-      desfeito = null; i.q = Math.min(99, i.q + +m); salvar(); focar(cx, `[data-m="${m}"][data-k="${k}"]`); falar(`Quantidade ${i.q}. ${resumoFalado()}`);
+      desfeito = null; i.q = Math.min(99, i.q + +m); salvar(); document.querySelectorAll(`[data-m="1"][data-k="${k}"]`).forEach(x => rola(x.previousElementSibling, i.q, +m)); focar(cx, `[data-m="${m}"][data-k="${k}"]`); falar(`Quantidade ${i.q}. ${resumoFalado()}`);
     }
     else if ((b = a('[data-tira]'))) tirar(+b.dataset.tira, b.closest('[data-sacola]'));
     else if ((b = a('[data-finaliza]'))) finalizar(sac, b);
@@ -311,13 +313,16 @@
       const s = eco.querySelector('strong'); s.textContent = R$(Math.round((de * n - (pr * n - desc)) * 100) / 100);
       s.classList.remove('pulsa'); void s.offsetWidth; s.classList.add('pulsa');
     };
-    $$('[data-q]').forEach(b => b.addEventListener('click', () => { n = Math.max(1, Math.min(99, n + +b.dataset.q)); out.textContent = n; marca(); }));
-    $$('[data-setq]').forEach(b => b.addEventListener('click', () => { n = +b.dataset.setq; out.textContent = n; marca(); }));
+    const qb = $$('[data-q]'), poeQ = v => { const d = Math.sign(v - n); n = v; rola(out, n, d); qb.forEach(b => { b.disabled = +b.dataset.q < 0 ? n <= 1 : n >= 99; }); marca(); };
+    qb.forEach(b => b.addEventListener('click', () => poeQ(Math.max(1, Math.min(99, n + +b.dataset.q)))));
+    $$('[data-setq]').forEach(b => b.addEventListener('click', () => poeQ(+b.dataset.setq)));
+    poeQ(1);
     const opcao = () => { let ok = true; const v = $$('.ops').map(o => { const c = $(':checked', o); $('.erro', o).hidden = !!c; if (!c && ok) { ok = false; $('input', o).focus(); o.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return c && c.value; }); return ok ? v.join(', ') : null; };
     f.addEventListener('change', e => { const o = e.target.closest('.ops'); if (o) { $('.erro', o).hidden = true; const t = $('[data-esc]', o); if (t) t.textContent = e.target.value; } });
     const levar = () => { const o = opcao(); if (o !== null) { por(id, o, n); abrir('sacola'); entrou(id); } };
     f.addEventListener('submit', e => { e.preventDefault(); levar(); });
     const ja = $('[data-ja]'); if (ja) ja.addEventListener('click', () => { const o = opcao(); if (o !== null) finalizar([{ id, op: o, q: n }], ja); });
+    $$('[data-fim]').forEach(x => x.addEventListener('click', () => { if (x.dataset.fim === 'ja') { const o = opcao(); if (o !== null) finalizar([{ id, op: o, q: n }], x); } else levar(); }));
     const bar = $('.barra'); if (bar) { $('[data-barra]').addEventListener('click', () => { const b = $('[data-ja]'); if (b) b.click(); else levar(); }); new IntersectionObserver(([x]) => bar.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe($('.comprar__b')); }
   }
 
@@ -355,3 +360,22 @@ document.querySelectorAll('.pra').forEach(s => { const l = s.querySelector('.pra
 
 /* fotos dos clientes: sem menu de salvar ou abrir em nova aba */
 document.querySelectorAll('.dp__a').forEach(e => ['contextmenu', 'dragstart', 'selectstart'].forEach(v => e.addEventListener(v, x => x.preventDefault())));
+
+/* cadastro de e-mail da pagina inicial */
+document.querySelectorAll('[data-news]').forEach(f => {
+  const i = f.querySelector('input'), m = f.querySelector('.news__m'), bt = f.querySelector('button'), L = window.LOJA || {};
+  const diz = (t, ok) => { m.textContent = t; f.classList.toggle('news--ok', ok === true); f.classList.toggle('news--erro', ok === false); };
+  i.addEventListener('input', () => { if (f.classList.contains('news--erro')) diz(''); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (bt.disabled) return;
+    const email = i.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) { diz('Confira o e-mail: falta algo, como o @ ou o .com.', false); i.focus(); return; }
+    bt.disabled = true; bt.textContent = 'ENVIANDO';
+    try {
+      const r = await fetch(L.inscrever, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(12000), body: JSON.stringify({ email, origem: 'home' }) });
+      if (!r.ok) throw 0;
+      f.reset(); diz('Pronto! Você está na lista. O próximo cupom chega no seu e-mail.', true); bt.textContent = 'CADASTRADO';
+      try { if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead'); } catch { /* sem rastreio */ }
+    } catch { diz('Não deu para cadastrar agora. Tente de novo em instantes.', false); bt.disabled = false; bt.textContent = 'QUERO RECEBER'; }
+  });
+});
