@@ -593,3 +593,18 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .faq details[open]{background:#FFFDF8;border-color:rgb(212 177 95/.75);box-shadow:0 16px 34px -24px rgb(30 67 43/.35)}
 .faq details[open] summary .ic{background:var(--ouro);color:var(--tinta)}
 @media(hover:hover){.faq details:hover{transform:translateY(-2px);border-color:rgb(212 177 95/.65);box-shadow:0 16px 34px -24px rgb(30 67 43/.35)}.faq details:hover summary .ic{background:var(--ouro);color:var(--tinta)}.faq summary:hover{color:var(--verde)}}
+
+/* faixas coloridas da home e carrossel "Você também vai gostar" (23/12) */
+.pra--cor{background:var(--salvia-c);padding-block:var(--s-7);margin-block:var(--s-6)}
+.pra--ouro{background:color-mix(in srgb,var(--ouro) 24%,var(--creme))}
+.pra__sub{margin-top:8px;color:var(--tinta-2);font-size:1rem;font-weight:500}
+.pra--cor .sec__t,.pra--setas .sec__t{flex-wrap:wrap;row-gap:12px}
+@media(max-width:900px){
+  .pra--setas .pra__s,.pra--cor .pra__s{display:grid;width:42px;height:42px}
+  .pra--cor .pra__a .lk{font-size:.95rem}
+  .pra--cor{padding-block:var(--s-6)}
+}
+.pra--setas .sec__t{flex-wrap:nowrap;align-items:center;gap:12px}
+.pra--setas .pra__s,.pra--cor .pra__s{background:var(--verde);color:var(--creme);opacity:1}
+.pra--setas .pra__s:disabled,.pra--cor .pra__s:disabled{opacity:.3}
+@media(max-width:900px){.pra--setas .sec__t h2{font-size:1.3rem}.pra--setas .pra__a{flex:none}}
