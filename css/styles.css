@@ -740,3 +740,33 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
   .bn__f,.bn--lado .bn__f{min-height:min(78vw,440px)}
   .bn--lado .bn__f{border-radius:0 80px 0 0}
 }
+
+/* Botão do menu (celular). From Uiverse.io by Jack17432 - https://uiverse.io/Jack17432/shaggy-earwig-15 | MIT License, Copyright (c) Jack17432 (Christopher Graham). Adaptado às cores da loja. */
+.hamb{--hb:var(--verde);--hl:#1A6420;--hs:#05300A;flex:none;width:44px;height:44px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px;background:var(--hb);border:1px solid var(--hb);box-shadow:4px 4px 9px var(--hs),-3px -3px 8px var(--hl);cursor:pointer;transition:border-color .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.hamb span{display:block;width:22px;height:3px;border-radius:100px;background:var(--creme);transition:transform .35s var(--ease),width .35s var(--ease),opacity .25s}
+.hamb:active{box-shadow:inset 3px 3px 8px var(--hs),inset -3px -3px 8px var(--hl)}
+.hamb:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+@media(hover:hover){.hamb:hover{border-color:var(--ouro)}}
+@media(max-width:900px){.topo__l>.hamb{display:flex}}
+.hamb--x{display:flex}
+.gav[open] .hamb--x .hamb__t{transform:translateY(8px) rotate(45deg);width:28px;background:var(--ouro)}
+.gav[open] .hamb--x .hamb__m{transform:translateX(-14px);opacity:0}
+.gav[open] .hamb--x .hamb__b{transform:translateY(-8px) rotate(-45deg);width:28px;background:var(--ouro)}
+@starting-style{.gav[open] .hamb--x .hamb__t,.gav[open] .hamb--x .hamb__b{transform:none;width:22px}.gav[open] .hamb--x .hamb__m{transform:none;opacity:1}}
+
+/* Categorias dentro do menu */
+.gav nav.mn__w{display:block;padding:20px 16px 32px;background:var(--creme)}
+.gav .mn__todos{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;margin-bottom:14px;border-radius:var(--petala-p);background:var(--verde);color:var(--creme);font:700 1.05rem Montserrat,sans-serif;text-decoration:none;transition:background .3s}
+.gav .mn__todos .ic{width:20px;height:20px;color:var(--ouro);transition:transform .3s var(--ease)}
+.mn{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gav .mn a{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 14px 8px 8px;border-radius:16px;background:#fff;color:var(--tinta);font:600 1.02rem Montserrat,sans-serif;text-decoration:none;transition:background .25s,transform .25s var(--ease)}
+.mn__f{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--salvia-c);box-shadow:0 0 0 2px var(--creme),0 0 0 3.5px var(--ouro)}
+.mn__f img{width:100%;height:100%;object-fit:cover;display:block}
+.mn__n{flex:1}
+.gav .mn a .ic{width:18px;height:18px;color:var(--salvia);transition:transform .25s var(--ease),color .25s}
+.gav .mn a:active{transform:scale(.98);background:var(--salvia-c)}
+.gav .mn a:focus-visible,.gav .mn__todos:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+@media(hover:hover){.gav .mn a:hover{background:var(--salvia-c)}.gav .mn a:hover .ic{transform:translateX(3px);color:var(--verde)}.gav .mn__todos:hover{background:var(--verde-2)}.gav .mn__todos:hover .ic{transform:translateX(3px)}}
+.gav[open] .mn li{animation:mn-in .45s var(--ease) both;animation-delay:calc(var(--i,0) * 35ms + 120ms)}
+@keyframes mn-in{from{opacity:0;transform:translateX(-14px)}}
+@media(prefers-reduced-motion:reduce){.gav[open] .mn li{animation:none}.hamb span{transition:none}}
