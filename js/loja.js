@@ -1,3 +1,5 @@
+/* seta de carrossel: anda exatamente os cards inteiros que cabem na tela (no celular, 1 por vez) */
+window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offsetWidth); if (!cs.length) return; const x0 = l.getBoundingClientRect().left, pos = cs.map(c => c.getBoundingClientRect().left - x0 + l.scrollLeft), w = cs[0].offsetWidth; const gap = cs[1] ? pos[1] - pos[0] - w : 0; const cabe = Math.max(1, Math.floor((l.clientWidth + gap + 2) / (w + gap))); let i = pos.findIndex(p => p >= l.scrollLeft - 4); if (i < 0) i = cs.length - 1; if (l._ate > Date.now()) i = l._alvo; const alvo = Math.max(0, Math.min(cs.length - 1, i + dir * cabe)); l._alvo = alvo; l._ate = Date.now() + 650; l.scrollTo({ left: Math.min(pos[alvo] - (parseFloat(getComputedStyle(l).scrollPaddingLeft) || 0), l.scrollWidth - l.clientWidth), behavior: 'smooth' }); };
 /* Casa Jasmim: sacola, favoritos, busca, filtros, página do produto e finalização. */
 (() => {
   'use strict';
@@ -135,7 +137,7 @@
     else if ((b = a('[data-fav]'))) { const id = b.dataset.fav, tem = fav.includes(id); fav = tem ? fav.filter(x => x !== id) : [...fav, id]; salvar(); torrada(tem ? 'Tirado dos favoritos' : 'Salvo nos favoritos'); }
     else if ((b = a('[data-add]'))) { por(b.dataset.add, b.hasAttribute('data-usa-volt') ? volt() : ''); abrir('sacola'); entrou(b.dataset.add); }
     else if ((b = a('[data-junto]'))) { const cx = b.closest('[data-sacola]'), id = b.dataset.junto, m = $('.sac__m', cx); por(id); focar(cx, $('.jt .btn', cx) ? '.jt .btn' : '[data-finaliza]'); m.scrollTo({ top: 0, behavior: 'smooth' }); entrou(id); }
-    else if ((b = a('[data-jt]'))) { const l = $('.jt__l', b.closest('[data-sacola]')); l.scrollBy({ left: b.dataset.jt * l.clientWidth * .9, behavior: 'smooth' }); }
+    else if ((b = a('[data-jt]'))) { const l = $('.jt__l', b.closest('[data-sacola]')); passoCards(l, +b.dataset.jt); }
     else if ((b = a('[data-desfaz]'))) { const cx = b.closest('[data-sacola]'), { item, k } = desfeito; desfeito = null; sac.splice(k, 0, item); salvar(); focar(cx, `[data-tira="${k}"]`); falar(`${prod(item.id).nome} voltou para a sacola. ${resumoFalado()}`); }
     else if ((b = a('[data-m]'))) {
       const cx = b.closest('[data-sacola]'), { k, m } = b.dataset, i = sac[k];
@@ -207,7 +209,7 @@
   if (ci) {
     const bt = $$('[data-cir]'), fio = $('.cir__b i');
     const medir = () => { const sobra = ci.scrollWidth - ci.clientWidth; fio.style.transform = `scaleX(${Math.min(1, (ci.scrollLeft + ci.clientWidth) / ci.scrollWidth)})`; bt[0].disabled = ci.scrollLeft < 4; bt[1].disabled = ci.scrollLeft > sobra - 4; };
-    bt.forEach(b => b.addEventListener('click', () => ci.scrollBy({ left: b.dataset.cir * ci.clientWidth * .8, behavior: 'smooth' })));
+    bt.forEach(b => b.addEventListener('click', () => passoCards(ci, +b.dataset.cir)));
     ci.addEventListener('scroll', medir, { passive: true }); addEventListener('resize', medir); medir();
   }
 
@@ -356,7 +358,7 @@
 })();
 
 /* prateleiras: setas rolam a lista */
-document.querySelectorAll('.pra').forEach(s => { const l = s.querySelector('.pra__l'), bs = s.querySelectorAll('[data-pra]'); const at = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled = l.scrollLeft + l.clientWidth >= l.scrollWidth - 8; }; bs.forEach(b => b.addEventListener('click', () => l.scrollBy({ left: +b.dataset.pra * l.clientWidth * .9, behavior: 'smooth' }))); l.addEventListener('scroll', at, { passive: true }); at(); });
+document.querySelectorAll('.pra').forEach(s => { const l = s.querySelector('.pra__l'), bs = s.querySelectorAll('[data-pra]'); const at = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled = l.scrollLeft + l.clientWidth >= l.scrollWidth - 8; }; bs.forEach(b => b.addEventListener('click', () => passoCards(l, +b.dataset.pra))); l.addEventListener('scroll', at, { passive: true }); at(); });
 
 /* fotos dos clientes: sem menu de salvar ou abrir em nova aba */
 document.querySelectorAll('.dp__a').forEach(e => ['contextmenu', 'dragstart', 'selectstart'].forEach(v => e.addEventListener(v, x => x.preventDefault())));
@@ -379,3 +381,7 @@ document.querySelectorAll('[data-news]').forEach(f => {
     } catch { diz('Não deu para cadastrar agora. Tente de novo em instantes.', false); bt.disabled = false; bt.textContent = 'QUERO RECEBER'; }
   });
 });
+
+/* fotos e logo: sem "salvar imagem" no botão direito, sem arrastar e sem segurar no celular */
+document.addEventListener('contextmenu', e => { if (e.target.closest('img,picture,video,.logo')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest('img,picture,.logo')) e.preventDefault(); });

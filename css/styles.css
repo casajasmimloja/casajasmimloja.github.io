@@ -772,3 +772,10 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 @media(prefers-reduced-motion:reduce){.gav[open] .mn li{animation:none}.hamb span{transition:none}}
 .rodape__cp .rodape__aviso{font-weight:500;font-size:.8rem;max-width:72ch;margin:6px auto 4px;opacity:.85}
 .gav--menu:focus,.gav--menu:focus-visible{outline:none}
+
+/* toque: sem zoom de duplo toque em botões e links; fotos e logo sem menu de salvar */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+a,button,input,select,label,summary,[role=button]{touch-action:manipulation}
+input,select,textarea{font-size:max(16px,1em)}
+img,picture,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.qtd,.qtd *,button{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
