@@ -825,3 +825,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:900px){.pz__v{font-size:clamp(2.1rem,1.6rem + 2.6vw,2.5rem)}}
 @media(max-width:600px){.cpz__l strong{font-size:1.42rem}.lv__l strong{font-size:1.25rem}}
 @media(max-width:350px){.cpz__l strong{font-size:1.22rem}}
+/* barra fixa de compra: desconto em destaque e botão verde */
+.barra{background:#fff;border-top:3px solid #15803D}
+.barra span{font-size:.88rem;font-weight:600;color:var(--tinta-2)}
+.barra__p{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.barra__p s{font-size:.85rem;font-weight:600;color:var(--tinta-2);display:inline;width:auto}
+.barra__p strong{font:800 1.45rem/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:#15803D;white-space:nowrap}
+.barra__off{font:800 .78rem/1 Montserrat,sans-serif;font-style:normal;background:#15803D;color:#fff;padding:4px 6px;border-radius:4px;align-self:center}
+.barra__b{flex:none;background:#15803D;color:#fff;font-weight:800;font-size:1.05rem;min-height:52px;padding:0 22px;border:0}
+.barra__b:hover{background:#116B33}
+.barra__b:active{transform:scale(.97)}
+@media(max-width:360px){.barra__p strong{font-size:1.25rem}.barra__b{padding:0 16px;font-size:.98rem}}
+.barra{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.barra__p{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:1px 8px}
+.barra__p s{grid-row:1}
+.barra__off{grid-row:1;justify-self:start}
+.barra__p strong{grid-column:1/-1;grid-row:2}
