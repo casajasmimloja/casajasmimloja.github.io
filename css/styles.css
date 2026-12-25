@@ -809,3 +809,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .ult--mv{background:#15803D}
 .ult--mv .ic{color:#FFE08A}
 @media(max-width:600px){.mv{font-size:.7rem;padding:5px 7px;margin-bottom:6px}.mv .ic{width:12px;height:12px}}
+/* leve mais: verde vivo e selo no card de 2 */
+.lv__l strong{color:#15803D;font-size:1.2rem}
+.lv__c b{color:#15803D;font-weight:800}
+.lv__l button[aria-pressed=true]{border-color:#15803D;background:#E6F4EA}
+.lv__l button:hover{background:#EEF7F0}
+.lv__l .mv{margin:0 0 4px}
+.lv--mv{box-shadow:inset 0 0 0 2px #15803D}
