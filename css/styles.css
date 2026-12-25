@@ -770,3 +770,4 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 .gav[open] .mn li{animation:mn-in .45s var(--ease) both;animation-delay:calc(var(--i,0) * 35ms + 120ms)}
 @keyframes mn-in{from{opacity:0;transform:translateX(-14px)}}
 @media(prefers-reduced-motion:reduce){.gav[open] .mn li{animation:none}.hamb span{transition:none}}
+.rodape__cp .rodape__aviso{font-weight:500;font-size:.8rem;max-width:72ch;margin:6px auto 4px;opacity:.85}
