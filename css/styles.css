@@ -859,3 +859,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .lv__l .lv--mv .mv{background:#FFD54A;color:#14532D}
 .lv__l .lv--mv .mv .ic{color:#14532D}
 .lv__l .lv--mv[aria-pressed=true]{background:#116B33;border-color:#0B4F25;box-shadow:0 0 0 3px #FFD54A,0 6px 18px rgb(21 128 61/.3)}
+/* cor única do preço de promoção */
+:root{--promo:#15803D}
+.pz__v,.cpz__l strong,.preco strong,.barra__p strong,.lv__l strong{color:var(--promo)}
+.fim .preco strong{color:var(--ouro-2)}
+.volt .preco strong{color:var(--ouro-2)}
+.volt .vc .preco strong{color:var(--promo)}
+.lv__l .lv--mv strong{color:#fff}
