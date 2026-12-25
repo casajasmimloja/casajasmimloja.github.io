@@ -841,3 +841,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .barra__p s{grid-row:1}
 .barra__off{grid-row:1;justify-self:start}
 .barra__p strong{grid-column:1/-1;grid-row:2}
+/* card de 2 unidades em destaque */
+.lv__l .lv--mv{background:#E9F6EC;border:3px solid #15803D;box-shadow:0 6px 18px rgb(21 128 61/.22);transform:translateY(-3px);position:relative}
+.lv__l .lv--mv strong{font-size:1.5rem}
+.lv__l .lv--mv[aria-pressed=true]{background:#D7F0DD}
+.lv__l .lv--mv .lv__q{font-weight:800}
+/* selo % OFF maior para leitura fácil */
+.cpz__off{font-size:.85rem;padding:5px 7px}
+.pz__off{font-size:1rem;padding:7px 10px}
+.barra__off{font-size:.9rem;padding:5px 7px}
+.fim__off{font-size:.95rem}
+@media(max-width:600px){.cpz__off{font-size:.8rem;padding:4px 6px}.lv__l .lv--mv strong{font-size:1.38rem}}
+@media(max-width:350px){.cpz__off{font-size:.72rem}}
+.lv__l .lv--mv,.lv__l .lv--mv:hover{background:#15803D;color:#fff;border-color:#15803D}
+.lv__l .lv--mv strong,.lv__l .lv--mv .lv__c b{color:#fff}
+.lv__l .lv--mv .lv__c{opacity:1;color:#E6F4EA}
+.lv__l .lv--mv .mv{background:#FFD54A;color:#14532D}
+.lv__l .lv--mv .mv .ic{color:#14532D}
+.lv__l .lv--mv[aria-pressed=true]{background:#116B33;border-color:#0B4F25;box-shadow:0 0 0 3px #FFD54A,0 6px 18px rgb(21 128 61/.3)}
