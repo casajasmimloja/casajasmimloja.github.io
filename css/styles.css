@@ -816,3 +816,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .lv__l button:hover{background:#EEF7F0}
 .lv__l .mv{margin:0 0 4px}
 .lv--mv{box-shadow:inset 0 0 0 2px #15803D}
+/* preços de promoção maiores e mais fortes */
+.cpz__l strong{font-weight:800;font-size:1.7rem}
+.pz__v{font-weight:800;font-size:clamp(2.3rem,1.9rem + 1.4vw,2.9rem)}
+.lv__l strong{font-weight:800;font-size:1.35rem}
+.preco strong{font-weight:800}
+.cpz__off,.pz__off{font-weight:800}
+@media(max-width:900px){.pz__v{font-size:clamp(2.1rem,1.6rem + 2.6vw,2.5rem)}}
+@media(max-width:600px){.cpz__l strong{font-size:1.42rem}.lv__l strong{font-size:1.25rem}}
+@media(max-width:350px){.cpz__l strong{font-size:1.22rem}}
