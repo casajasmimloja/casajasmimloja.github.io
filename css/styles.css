@@ -796,3 +796,9 @@ img,picture,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:
 .cat__f{grid-column:2;grid-row:2;aspect-ratio:1;max-height:none;margin:0;border-radius:20px}
 .cat__f--p img{padding:6%}
 }
+/* acessibilidade e faixas novas */
+.pra--suave{background:color-mix(in srgb,var(--ouro) 12%,var(--creme))}
+.pra__s,.pra--setas .pra__s,.pra--cor .pra__s{width:48px;height:48px}
+.pra .lk,.pra--cor .pra__a .lk{font-size:1rem;min-height:48px;display:inline-flex;align-items:center}
+.pra__sub{font-size:1.05rem}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
