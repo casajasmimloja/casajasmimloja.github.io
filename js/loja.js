@@ -122,7 +122,7 @@
 
   /* ---------- avisos rápidos e gavetas ---------- */
   let tt; const torrada = x => { const t = $('.torrada'); t.textContent = x; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
-  const abrir = id => { const d = document.getElementById(id); if (d.open) return; document.documentElement.style.setProperty('--rolo', innerWidth - document.documentElement.clientWidth + 'px'); d.showModal(); if (id === 'sacola') { $('.sac__m', d).scrollTop = 0; setasJunto(d); } };
+  const abrir = id => { const d = document.getElementById(id); if (d.open) return; document.documentElement.style.setProperty('--rolo', innerWidth - document.documentElement.clientWidth + 'px'); d.showModal(); if (id === 'menu') d.focus({ preventScroll: true }); if (id === 'sacola') { $('.sac__m', d).scrollTop = 0; setasJunto(d); } };
   $('#sacola').addEventListener('close', () => { if (desfeito) { desfeito = null; desenhar(); } });
   const entrou = id => setTimeout(() => falar(`${prod(id).nome} entrou na sacola. ${resumoFalado()}`), 500);
   const volt = () => ($('input[name=volt]:checked') || {}).value;
