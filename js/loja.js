@@ -351,8 +351,13 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
   });
 
   /* ---------- entrada ao rolar ---------- */
-  const ob = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); ob.unobserve(x.target); } }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.sec__t>*,.cir__l li,.vitrine .card,.sec .grade .card,.amb__p:not([hidden]) .amb__f,.amb__p:not([hidden]) .amb__l>*,.volt__t>*,.vc,.nome__t>*,.duv>div:first-child>*,.faq details,.ficha>div,.sobre__f,.sobre__g>div,.pets a,.dp__c,.rodape__g>*').forEach(e => { e.classList.add('rv'); e.style.setProperty('--d', Math.min([...e.parentElement.children].indexOf(e), 5) * 70 + 'ms'); ob.observe(e); });
+  const leve = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+  if (leve) document.documentElement.classList.add('leve');
+  else {
+    const ob = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); ob.unobserve(x.target); } }), { rootMargin: '0px 0px 15% 0px' });
+    const alt = innerHeight;
+    $$('.sec__t>*,.cir__l li,.vitrine .card,.sec .grade .card,.amb__p:not([hidden]) .amb__f,.amb__p:not([hidden]) .amb__l>*,.volt__t>*,.vc,.nome__t>*,.duv>div:first-child>*,.faq details,.ficha>div,.sobre__f,.sobre__g>div,.pets a,.dp__c,.rodape__g>*').forEach(e => { if (e.getBoundingClientRect().top < alt) return; e.classList.add('rv'); e.style.setProperty('--d', Math.min([...e.parentElement.children].indexOf(e), 5) * 60 + 'ms'); ob.observe(e); });
+  }
   $$('.nome__f img,.gal__g img').forEach(i => i.decoding = 'auto');
 
   /* outra aba mudou a sacola */

@@ -239,7 +239,7 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
 @media(max-width:900px){.pra__l{grid-auto-columns:calc((100% - var(--s-3)) / 2.25);gap:var(--s-3)}.pra__s{display:none}.pra .sec__t h2{font-size:1.45rem}}
 @media(max-width:480px){.pra__l{grid-auto-columns:64%;margin-inline:calc(var(--s-4) * -1);padding-inline:var(--s-4);scroll-padding-inline:var(--s-4)}}
 /* entrada ao rolar: só com script ligado e sem preferência por menos movimento */
-@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(26px)}.js .rv.on{opacity:1;transform:none;transition:opacity .8s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}}
+@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(14px)}.js .rv.on{opacity:1;transform:none;transition:opacity .5s var(--ease) var(--d,0ms),transform .55s var(--ease) var(--d,0ms)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 @media(max-width:1100px){.deptos{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.grade{grid-template-columns:repeat(3,minmax(0,1fr))}.volt__g{grid-template-columns:1fr}.rodape__g{grid-template-columns:1fr 1fr 1fr}.rodape__m{grid-column:1/-1}}
@@ -904,7 +904,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .bn--foto h2{font-size:clamp(2.8rem,4.5vw,5rem)}
 .bn--foto p:not(.bn__fr){font-size:clamp(1.15rem,1.45vw,1.42rem);line-height:1.45;max-width:24em;text-wrap:balance}
 .bn--foto .bn__t{max-width:min(720px,52%)!important;gap:22px}
-.bn--foto .bn__s{min-height:38px;padding:0 18px;border-radius:var(--petala-p);background:color-mix(in srgb,var(--ouro) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ouro) 70%,transparent);color:var(--ouro);font-weight:700;font-size:.95rem;letter-spacing:.05em;backdrop-filter:blur(6px)}
+.bn--foto .bn__s{min-height:38px;padding:0 18px;border-radius:var(--petala-p);background:color-mix(in srgb,var(--ouro) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ouro) 70%,transparent);color:var(--ouro);font-weight:700;font-size:.95rem;letter-spacing:.05em}
 .bn--foto.bn--claro .bn__s{background:color-mix(in srgb,var(--verde) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--verde) 55%,transparent);color:var(--verde)}
 .bn--foto p.bn__fr{gap:10px;font-size:.95rem;font-weight:600;opacity:1;margin-top:-2px}
 .bn--foto p.bn__fr svg{box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:50%;background:var(--ouro);color:var(--tinta)}
@@ -914,3 +914,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .bn--foto p:not(.bn__fr){font-size:1.06rem;max-width:21em;margin-inline:auto}
   .bn--foto .bn__t{max-width:none!important;gap:12px}
 }
+
+/* celular fraco: sem animações pesadas */
+.leve .bn--foto .bn__f img,.leve .bn img{animation:none!important}
+.leve *{transition-duration:.15s!important}
