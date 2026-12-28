@@ -868,3 +868,49 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .lv__l .lv--mv strong{color:#fff}
 
 .lv__l button:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ---------- slide 2.0: foto cheia, véu da cor da marca, título serifa + grossa ---------- */
+@font-face{font-family:Playfair;src:url(../fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-weight:500 700;font-display:swap}
+.bn--foto .bn__f{left:0;border-radius:0}
+.bn--foto .bn__f img{transform:scale(1.02);animation:bnzoom 9s var(--ease) both}
+.bn--espelho .bn__f img{scale:-1 1}
+.bn--foto .bn__f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 94%,transparent) 0%,color-mix(in srgb,var(--c) 78%,transparent) 30%,color-mix(in srgb,var(--c) 18%,transparent) 58%,transparent 72%)}
+.bn--foto .bn__t{max-width:min(600px,46%)!important}
+.bn--foto h2{display:grid;gap:.04em;line-height:1}
+.bn__l1{font-family:Playfair,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;font-size:.86em}
+.bn__l2{font-weight:800;letter-spacing:-.04em}
+.bn--foto p{font-weight:400}
+.bn--foto .btn{background:var(--creme);color:var(--verde)}
+.bn--foto.bn--claro .btn{background:var(--verde);color:var(--creme)}
+@media(hover:hover){.bn--foto .btn:hover{background:var(--ouro);color:var(--tinta)}}
+@keyframes bnzoom{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+@media(max-width:900px){
+  .bn--foto{display:block;height:auto;min-height:min(132vw,620px)}
+  .bn--foto .bn__f{position:absolute;inset:0;min-height:0;border-radius:0}
+  .bn--foto .bn__f img{object-position:var(--focoCel,50% 100%)}
+  .bn--foto .bn__f::after{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 94%,transparent) 0%,color-mix(in srgb,var(--c) 80%,transparent) 34%,color-mix(in srgb,var(--c) 10%,transparent) 62%,transparent 74%)}
+  .bn--foto .bn__g{position:relative;padding-top:34px}
+  .bn--foto .bn__t{max-width:none!important;padding-bottom:0}
+  .bn--foto .btn{width:auto;min-width:230px;max-width:none;margin-top:4px}
+  .bn--foto .bn__t{gap:10px}
+  .bn--foto h2{font-size:clamp(2.1rem,10vw,2.9rem)}
+  .bn--foto p.bn__fr{display:none}
+}
+
+/* slide 2.1: texto, selo e frete */
+.bn--foto h2{text-wrap:balance}
+.bn--foto .bn__l1{font-size:.8em}
+.bn--foto .bn__l2{font-size:1em}
+.bn--foto h2{font-size:clamp(2.8rem,4.5vw,5rem)}
+.bn--foto p:not(.bn__fr){font-size:clamp(1.15rem,1.45vw,1.42rem);line-height:1.45;max-width:24em;text-wrap:balance}
+.bn--foto .bn__t{max-width:min(720px,52%)!important;gap:22px}
+.bn--foto .bn__s{min-height:38px;padding:0 18px;border-radius:var(--petala-p);background:color-mix(in srgb,var(--ouro) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ouro) 70%,transparent);color:var(--ouro);font-weight:700;font-size:.95rem;letter-spacing:.05em;backdrop-filter:blur(6px)}
+.bn--foto.bn--claro .bn__s{background:color-mix(in srgb,var(--verde) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--verde) 55%,transparent);color:var(--verde)}
+.bn--foto p.bn__fr{gap:10px;font-size:.95rem;font-weight:600;opacity:1;margin-top:-2px}
+.bn--foto p.bn__fr svg{box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:50%;background:var(--ouro);color:var(--tinta)}
+.bn--foto.bn--claro p.bn__fr svg{background:var(--verde);color:var(--creme)}
+@media(max-width:900px){
+  .bn--foto h2{font-size:clamp(2.1rem,9.4vw,3rem)}
+  .bn--foto p:not(.bn__fr){font-size:1.06rem;max-width:21em;margin-inline:auto}
+  .bn--foto .bn__t{max-width:none!important;gap:12px}
+}
