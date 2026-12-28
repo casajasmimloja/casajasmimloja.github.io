@@ -194,7 +194,7 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
     const pos = i => (i + (loop ? 1 : 0)) * tr.clientWidth;
     const marcar = i => { at = i; bs.forEach((b, k) => { b.classList.toggle('ativo', k === i); b.inert = k !== i; }); [...ds.children].forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); };
     const ir = i => { if (!loop) i = (i + n) % n; else i = Math.max(-1, Math.min(n, i)); tr.scrollTo({ left: pos(i), behavior: calmo.matches ? 'auto' : 'smooth' }); armar(); };
-    const armar = () => { clearTimeout(rel); if (!parado && !segura && visto && !document.hidden && bs.length > 1) rel = setTimeout(() => ir(at + 1), 6000); };
+    const armar = () => { clearTimeout(rel); if (!parado && !segura && visto && !document.hidden && bs.length > 1) rel = setTimeout(() => ir(at + 1), bs[at] && bs[at].querySelector('[data-btn="banner-reveillon"]') ? 3000 : 6000); };
     const estado = () => { bx.classList.toggle('parado', parado); $('[data-pausa]', bx).setAttribute('aria-label', parado ? 'Voltar a trocar os banners' : 'Pausar a troca de banners'); armar(); };
     tr.addEventListener('scroll', () => { clearTimeout(pronto); pronto = setTimeout(() => { let i = Math.round(tr.scrollLeft / tr.clientWidth) - (loop ? 1 : 0); if (loop && (i < 0 || i >= n)) { i = i < 0 ? n - 1 : 0; tr.scrollTo({ left: pos(i), behavior: 'instant' }); } if (i !== at) marcar(i); armar(); }, 90); }, { passive: true });
     $$('[data-bn]', bx).forEach(b => b.addEventListener('click', () => ir(at + +b.dataset.bn)));
