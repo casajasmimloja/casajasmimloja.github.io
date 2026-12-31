@@ -347,13 +347,13 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
     galeria($('[data-gal]'));
     /* pop-up do vídeo no canto: começa mudo, toque abre em tela cheia */
     const vpop = $('[data-vpop]');
-    if (vpop && !sessionStorage.getItem('vpopFechado')) {
+    if (vpop) {
       const pv = $('video', vpop), topo = $('.topo');
       const pos = () => { const t = topo ? Math.max(0, topo.getBoundingClientRect().bottom) : 0; vpop.style.top = `${Math.round(t + 12)}px`; };
       let praf = 0; addEventListener('scroll', () => { cancelAnimationFrame(praf); praf = requestAnimationFrame(pos); }, { passive: true }); addEventListener('resize', pos);
       setTimeout(() => { pos(); vpop.hidden = false; requestAnimationFrame(() => vpop.classList.add('on')); if (!reduz) pv.play().catch(() => {}); }, 1200);
       $('.vpop__v', vpop).addEventListener('click', e => abrirVid(e.currentTarget.dataset.video));
-      $('.vpop__x', vpop).addEventListener('click', () => { pv.pause(); vpop.hidden = true; sessionStorage.setItem('vpopFechado', '1'); });
+      $('.vpop__x', vpop).addEventListener('click', () => { pv.pause(); vpop.hidden = true });
     }
     $$('input[data-foto]').forEach(r => r.addEventListener('change', () => { const gl = $('[data-gal]'); if (gl && gl.cor && $('[data-cor]', gl)) gl.cor(r.value); else { const b = $$('.gal__m button')[r.dataset.foto]; if (b) b.click(); } }));
     const eco = $('.comprar__eco[data-de]'), fx = JSON.parse(($('.lv') || {}).dataset?.fx || '[]');
