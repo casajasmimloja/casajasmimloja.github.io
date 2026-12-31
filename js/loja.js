@@ -223,6 +223,43 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
 
 
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- vídeo do produto em tela cheia ---------- */
+  let vp = null, vpVolta = null, vpY = 0;
+  function fecharVid() {
+    if (!vp || vp.hidden) return;
+    const v = $('.vp__v', vp); v.pause();
+    vp.classList.remove('on'); vp.hidden = true;
+    const html = document.documentElement;
+    html.classList.remove('trava'); document.body.style.top = '';
+    const sb = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; scrollTo(0, vpY); html.style.scrollBehavior = sb;
+    const pm = $('[data-vpop] video'); if (pm && !$('[data-vpop]').hidden) pm.play().catch(() => {});
+    if (vpVolta) vpVolta.focus({ preventScroll: true });
+  }
+  function abrirVid(src) {
+    if (!vp) {
+      vp = document.createElement('div');
+      vp.className = 'vp'; vp.hidden = true;
+      vp.setAttribute('role', 'dialog'); vp.setAttribute('aria-modal', 'true'); vp.setAttribute('aria-label', 'Vídeo do produto');
+      vp.innerHTML = `<button type="button" class="vp__x" aria-label="Fechar vídeo">${ICONES.x}</button><div class="vp__c"><video class="vp__v" controls playsinline preload="none"></video><button type="button" class="vp__r">${ICONES['arrow-counter-clockwise'] || ''}Voltar ao início</button></div>`;
+      document.body.appendChild(vp);
+      $('.vp__x', vp).addEventListener('click', fecharVid);
+      $('.vp__r', vp).addEventListener('click', () => { const v = $('.vp__v', vp); v.currentTime = 0; v.play().catch(() => {}); });
+      vp.addEventListener('click', e => { if (e.target === vp || e.target.classList.contains('vp__c')) fecharVid(); });
+      vp.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); fecharVid(); }
+        else if (e.key === 'Tab') { const f = $$('button,video', vp); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+    }
+    const v = $('.vp__v', vp);
+    if (v.getAttribute('src') !== src) { v.src = src; v.poster = src.replace(/\.mp4$/, '.webp'); }
+    const pm = $('[data-vpop] video'); if (pm) pm.pause();
+    vpVolta = document.activeElement; vpY = scrollY;
+    document.documentElement.classList.add('trava'); document.body.style.top = `-${vpY}px`;
+    vp.hidden = false;
+    requestAnimationFrame(() => { vp.classList.add('on'); $('.vp__x', vp).focus(); });
+    v.muted = false; v.currentTime = 0; v.play().catch(() => {});
+  }
+
   /* ---------- galeria do produto: arrastar, bolinhas e foto ampliada ---------- */
   function galeria(g) {
     if (!g) return;
@@ -277,7 +314,8 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
       ir(li, false); marcar(li);
       if (volta) volta.focus({ preventScroll: true });
     };
-    slA.forEach(b => b.addEventListener('click', () => abrirLb(sl.indexOf(b))));
+    slA.forEach(b => b.addEventListener('click', () => b.dataset.video ? abrirVid(b.dataset.video) : abrirLb(sl.indexOf(b))));
+    lsA.forEach((s, k) => { const v = slA[k].dataset.video; if (!v) return; s.classList.add('lb__vid'); s.insertAdjacentHTML('beforeend', `<button type="button" class="vplay" aria-label="Assistir ao vídeo do produto">${ICONES.play || ''}</button>`); $('.vplay', s).addEventListener('click', () => { fechar(); abrirVid(v); }); });
     $('.lb__x', lb).addEventListener('click', fechar);
     lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__s')) fechar(); });
     /* nada rola atrás: roda do mouse e dedo ficam presos na foto ampliada */
@@ -308,6 +346,16 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
     const id = pd.dataset.pdp, p = prod(id), f = $('[data-form]'), out = $('.comprar output'); let n = 1;
     evento('view_item', 'ViewContent', { currency: 'BRL', value: p.preco, items: [{ item_id: id, item_name: p.nome, price: p.preco }] });
     galeria($('[data-gal]'));
+    /* pop-up do vídeo no canto: começa mudo, toque abre em tela cheia */
+    const vpop = $('[data-vpop]');
+    if (vpop && !sessionStorage.getItem('vpopFechado')) {
+      const pv = $('video', vpop), topo = $('.topo');
+      const pos = () => { const t = topo ? Math.max(0, topo.getBoundingClientRect().bottom) : 0; vpop.style.top = `${Math.round(t + 12)}px`; };
+      let praf = 0; addEventListener('scroll', () => { cancelAnimationFrame(praf); praf = requestAnimationFrame(pos); }, { passive: true }); addEventListener('resize', pos);
+      setTimeout(() => { pos(); vpop.hidden = false; requestAnimationFrame(() => vpop.classList.add('on')); if (!reduz) pv.play().catch(() => {}); }, 1200);
+      $('.vpop__v', vpop).addEventListener('click', e => abrirVid(e.currentTarget.dataset.video));
+      $('.vpop__x', vpop).addEventListener('click', () => { pv.pause(); vpop.hidden = true; sessionStorage.setItem('vpopFechado', '1'); });
+    }
     $$('input[data-foto]').forEach(r => r.addEventListener('change', () => { const gl = $('[data-gal]'); if (gl && gl.cor && $('[data-cor]', gl)) gl.cor(r.value); else { const b = $$('.gal__m button')[r.dataset.foto]; if (b) b.click(); } }));
     const eco = $('.comprar__eco[data-de]'), fx = JSON.parse(($('.lv') || {}).dataset?.fx || '[]');
     const marca = () => {
