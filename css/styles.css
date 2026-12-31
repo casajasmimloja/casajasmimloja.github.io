@@ -975,7 +975,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .vp{position:fixed;inset:0;z-index:210;background:rgb(10 14 11/.97);display:grid;place-items:center;opacity:0;transition:opacity .25s;overscroll-behavior:contain}
 .vp.on{opacity:1}.vp[hidden]{display:none}
 .vp__c{display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 12px 16px;width:100%;height:100%;justify-content:center}
-.vp__v{max-width:100%;max-height:calc(100dvh - 140px);aspect-ratio:9/16;background:#000;border-radius:10px}
+.vp__v{max-width:100%;max-height:calc(100dvh - 80px);aspect-ratio:9/16;background:#000;border-radius:10px}
 .vp__r{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;color:var(--verde);font-weight:700;font-size:.95rem;cursor:pointer}
 .vp__r .ic{width:18px;height:18px}
 .vp__x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--verde);display:grid;place-items:center;cursor:pointer;z-index:1}

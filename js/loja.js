@@ -240,10 +240,9 @@ window.passoCards = (l, dir) => { const cs = [...l.children].filter(c => c.offse
       vp = document.createElement('div');
       vp.className = 'vp'; vp.hidden = true;
       vp.setAttribute('role', 'dialog'); vp.setAttribute('aria-modal', 'true'); vp.setAttribute('aria-label', 'Vídeo do produto');
-      vp.innerHTML = `<button type="button" class="vp__x" aria-label="Fechar vídeo">${ICONES.x}</button><div class="vp__c"><video class="vp__v" controls playsinline preload="none"></video><button type="button" class="vp__r">${ICONES['arrow-counter-clockwise'] || ''}Voltar ao início</button></div>`;
+      vp.innerHTML = `<button type="button" class="vp__x" aria-label="Fechar vídeo">${ICONES.x}</button><div class="vp__c"><video class="vp__v" controls playsinline preload="none"></video></div>`;
       document.body.appendChild(vp);
       $('.vp__x', vp).addEventListener('click', fecharVid);
-      $('.vp__r', vp).addEventListener('click', () => { const v = $('.vp__v', vp); v.currentTime = 0; v.play().catch(() => {}); });
       vp.addEventListener('click', e => { if (e.target === vp || e.target.classList.contains('vp__c')) fecharVid(); });
       vp.addEventListener('keydown', e => {
         if (e.key === 'Escape') { e.preventDefault(); fecharVid(); }
